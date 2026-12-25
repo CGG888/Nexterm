@@ -49,7 +49,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v6
         with:
-          images: ghcr.io/${{ github.repository_owner }}/nexterm
+          images: ghcr.io/cgg888/nexterm
           tags: |
             type=raw,value=${{ inputs.tag || 'neumorphism' }}
             type=sha,format=short
@@ -90,9 +90,7 @@ jobs:
           file: Dockerfile.engine
           platforms: linux/amd64
           push: true
-          tags: ghcr.io/${{ github.repository_owner }}/nexterm-engine:${{ inputs.tag || 'neumorphism' }}
-          build-args: |
-            VERSION=${{ inputs.tag || '1.2.3-BETA' }}
+          tags: ghcr.io/cgg888/nexterm-engine:${{ inputs.tag || 'neumorphism' }}
           cache-from: type=gha,scope=fork-engine
           cache-to: type=gha,mode=max,scope=fork-engine
 
@@ -121,13 +119,13 @@ jobs:
           file: Dockerfile
           platforms: linux/amd64
           push: true
-          tags: ghcr.io/${{ github.repository_owner }}/nexterm:neumorphism-aio
+          tags: ghcr.io/cgg888/nexterm:neumorphism-aio
           build-args: |
-            SERVER_IMAGE=ghcr.io/${{ github.repository_owner }}/nexterm:${{ inputs.tag || 'neumorphism' }}
-            ENGINE_IMAGE=ghcr.io/${{ github.repository_owner }}/nexterm-engine:${{ inputs.tag || 'neumorphism' }}
+            SERVER_IMAGE=ghcr.io/cgg888/nexterm:${{ inputs.tag || 'neumorphism' }}
+            ENGINE_IMAGE=ghcr.io/cgg888/nexterm-engine:${{ inputs.tag || 'neumorphism' }}
           cache-from: type=gha,scope=fork-aio
           cache-to: type=gha,mode=max,scope=fork-aio
 
       - name: Print pull command
         run: |
-          echo "::notice title=Pull::docker pull ghcr.io/${{ github.repository_owner }}/nexterm:neumorphism-aio"
+          echo "::notice title=Pull::docker pull ghcr.io/cgg888/nexterm:neumorphism-aio"
