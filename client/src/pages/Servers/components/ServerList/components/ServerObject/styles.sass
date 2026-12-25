@@ -4,26 +4,29 @@
 .server-object
   display: flex
   align-items: center
-  gap: 0.5rem
+  gap: 0.6rem
   color: colors.$light-gray
-  border: 1px solid transparent
-  padding: 0.4rem
+  border: none
+  background-color: transparent
+  border-radius: var(--radius-sm)
+  padding: 0.45rem 0.5rem
   cursor: pointer
   font-weight: 600
-  transition: background-color 0.15s ease, border-color 0.15s ease
+  transition: box-shadow 0.2s ease-out, color 0.2s ease-out
 
   @media (max-width: breakpoints.$mobile)
     padding: 0.6rem 0.5rem
     gap: 0.625rem
 
   .system-icon
-    width: 1.5rem
-    height: 1.5rem
+    width: 1.75rem
+    height: 1.75rem
     display: flex
-    border-radius: 0.2rem
+    border-radius: 0.5rem
     justify-content: center
     align-items: center
     background-color: colors.$primary
+    box-shadow: var(--neu-accent-shadow-sm)
     flex-shrink: 0
 
     @media (max-width: breakpoints.$mobile)
@@ -97,10 +100,10 @@
     display: flex
     align-items: center
     gap: 3px
-    background-color: colors.$primary-opacity
-    border: 1px solid colors.$primary
-    border-radius: 10px
-    padding: 2px 6px
+    background-color: colors.$lighter-background
+    box-shadow: var(--neu-recessed-xs)
+    border-radius: var(--radius-pill)
+    padding: 2px 8px
     margin-left: auto
     flex-shrink: 0
 
@@ -143,15 +146,11 @@
 
   &:hover
     color: colors.$white
-    background-color: colors.$dark-gray
-    border: 1px solid colors.$gray
-    border-radius: 0.3rem
+    box-shadow: var(--neu-raised-xs)
 
   &:active
-    background-color: colors.$gray
-    border-color: colors.$primary
+    box-shadow: var(--neu-pressed)
 
 .server-is-over
-  background-color: colors.$dark-gray
-  border: 1px solid colors.$gray
-  border-radius: 0.3rem
+  box-shadow: var(--neu-recessed-xs)
+  color: colors.$white

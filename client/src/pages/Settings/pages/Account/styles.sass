@@ -90,7 +90,9 @@
         color: colors.$subtext
         font-weight: 600
       .fd-updated
-        border: 1px solid colors.$success
+        border-radius: var(--radius-xs)
+        box-shadow: var(--neu-recessed-xs)
+        padding: 0.1rem 0.45rem
 
     .avatar-group
       width: auto
@@ -149,13 +151,15 @@
         height: 1.25rem
         padding: 0
         border-radius: 50%
-        border: 1px solid colors.$dark-gray
         background-color: colors.$lighter-background
+        box-shadow: var(--neu-raised-xs)
         color: colors.$subtext
         cursor: pointer
+        transition: box-shadow 0.12s ease, color 0.12s ease
 
         &:hover:not(:disabled)
           color: colors.$error
+          box-shadow: var(--neu-raised-sm)
 
   .language-help
     .translate-help
@@ -174,8 +178,8 @@
 
     .settings-list-item
       background-color: colors.$lighter-background
-      border: 1px solid colors.$dark-gray
-      border-radius: 0.5rem
+      box-shadow: var(--neu-raised-sm)
+      border-radius: var(--radius-sm)
       padding: 0.875rem 1rem
       display: flex
       justify-content: space-between
@@ -188,7 +192,7 @@
         gap: 0.75rem
 
       &:hover
-        border-color: colors.$gray
+        box-shadow: var(--neu-raised)
 
       .item-info
         display: flex
@@ -205,7 +209,7 @@
             font-weight: 600
           .passkey-name-input
             background: colors.$lighter-background
-            border: 1px solid colors.$primary
+            box-shadow: var(--neu-raised-xs)
             border-radius: 0.25rem
             color: colors.$white
             font-size: 0.9rem

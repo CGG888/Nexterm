@@ -30,10 +30,10 @@
   width: 100%
   max-width: 38rem
   max-height: min(34rem, 80vh)
-  background-color: colors.$lighter-background
-  border: 1px solid colors.$border
-  border-radius: 1rem
-  box-shadow: colors.$shadow-xl
+  background-color: var(--background)
+  border: none
+  border-radius: var(--radius-card)
+  box-shadow: var(--neu-raised-xl)
   overflow: hidden
   animation: quickActionIn 0.2s cubic-bezier(0.16, 1, 0.3, 1)
 
@@ -48,9 +48,10 @@
     height: 1.375rem
     padding: 0 0.375rem
     box-sizing: border-box
-    border: 1px solid colors.$gray
+    border: none
     border-radius: 0.375rem
-    background-color: colors.$dark-gray
+    background-color: var(--background)
+    box-shadow: var(--neu-recessed-xs)
     color: colors.$subtext
     font-family: inherit
     font-size: 0.68rem
@@ -63,7 +64,8 @@
   align-items: center
   gap: 0.75rem
   padding: 0.875rem 1rem 0.875rem 1.125rem
-  border-bottom: 1px solid colors.$border
+  border-bottom: none
+  box-shadow: 0 1px 0 0 var(--border)
   flex-shrink: 0
 
   &__icon
@@ -118,9 +120,12 @@
   align-items: center
   gap: 0.75rem
   padding: 0.5rem 0.625rem
-  border-radius: 0.625rem
+  border-radius: var(--radius-sm)
   cursor: pointer
-  transition: background-color 0.1s ease, box-shadow 0.1s ease
+  transition: box-shadow 0.2s ease-out, color 0.2s ease-out
+
+  &:hover
+    box-shadow: var(--neu-raised-xs)
 
   .item-icon
     display: flex
@@ -128,11 +133,12 @@
     justify-content: center
     width: 2.125rem
     height: 2.125rem
-    border-radius: 0.5625rem
-    background-color: colors.$dark-gray
+    border-radius: var(--radius-sm)
+    background-color: var(--background)
+    box-shadow: var(--neu-recessed-xs)
     color: colors.$subtext
     flex-shrink: 0
-    transition: background-color 0.1s ease, color 0.1s ease
+    transition: box-shadow 0.2s ease-out, color 0.2s ease-out
 
     svg
       width: 1.125rem
@@ -187,12 +193,11 @@
     transition: opacity 0.1s ease
 
   &.selected
-    background-color: colors.$dark-gray
-    box-shadow: inset 0 0 0 1px colors.$primary
+    box-shadow: var(--neu-recessed-xs)
 
     .item-icon
-      background-color: colors.$gray
-      color: colors.$white
+      box-shadow: var(--neu-raised-xs)
+      color: colors.$primary
 
     .item-enter
       opacity: 1
@@ -202,7 +207,8 @@
   align-items: center
   gap: 1.25rem
   padding: 0.625rem 1rem
-  border-top: 1px solid colors.$border
+  border-top: none
+  box-shadow: 0 -1px 0 0 var(--border)
   flex-shrink: 0
 
   @media (max-width: breakpoints.$mobile)

@@ -6,24 +6,23 @@
   gap: 0.625rem
   padding: 0.75rem 0.875rem
   min-height: 2.9rem
-  border: 1px solid colors.$gray
-  background-color: colors.$dark-gray
+  box-shadow: var(--neu-recessed-sm)
+  background-color: colors.$lighter-background
   color: colors.$white
-  border-radius: 0.625rem
+  border-radius: var(--radius-sm)
   font-size: 0.95rem
   font-weight: 500
   width: 100%
   box-sizing: border-box
   cursor: pointer
-  transition: border-color 0.15s ease, box-shadow 0.15s ease
+  transition: box-shadow 0.15s ease
   user-select: none
 
   &:hover
-    border-color: colors.$subtext
+    box-shadow: var(--neu-raised-sm)
 
   &:focus-within
-    border-color: colors.$primary
-    box-shadow: colors.$focus-ring
+    box-shadow: var(--neu-recessed-sm), colors.$focus-ring
 
   &.disabled
     cursor: not-allowed

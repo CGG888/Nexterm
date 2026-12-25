@@ -1,0 +1,72 @@
+// Neumorphism helpers.
+// Usage: @use "@/common/styles/neumorphism" as neu
+//        .card { @include neu.raised(md) }
+
+@mixin surface
+  background-color: var(--background)
+  border: none
+
+// $level: xs | sm | md | lg | xl
+@mixin raised($level: sm)
+  background-color: var(--background)
+  border: none
+  box-shadow: var(--neu-raised-#{$level})
+
+// $level: xs | sm | md
+@mixin recessed($level: sm)
+  background-color: var(--background)
+  border: none
+  box-shadow: var(--neu-recessed-#{$level})
+
+// Pressable relief: raised -> dimmed on hover -> recessed on press.
+@mixin pressable($level: sm)
+  background-color: var(--background)
+  border: none
+  box-shadow: var(--neu-raised-#{$level})
+  transition: box-shadow 0.2s ease-out, color 0.2s ease-out, background-color 0.2s ease-out, transform 0.2s ease-out
+
+  &:hover:not(:disabled):not(.disabled)
+    box-shadow: var(--neu-hover)
+
+  &:active:not(:disabled):not(.disabled)
+    box-shadow: var(--neu-pressed)
+
+  &:focus-visible
+    outline: none
+    box-shadow: var(--neu-hover), var(--focus-ring)
+
+// Recessed field that keeps its recess while focused, only tinting the shadow.
+@mixin field($level: sm)
+  background-color: var(--background)
+  border: none
+  outline: none
+  box-shadow: var(--neu-recessed-#{$level})
+  transition: box-shadow 0.2s ease-out, color 0.2s ease-out
+
+  &::placeholder
+    color: var(--subtext)
+    opacity: 0.85
+
+  &:focus, &:focus-visible
+    box-shadow: var(--neu-recessed-#{$level}), 0 0 0 3px var(--primary-opacity)
+
+  &:disabled
+    opacity: 0.55
+    cursor: not-allowed
+
+// Utility classes (opt-in)
+.neu-raised
+  box-shadow: var(--neu-raised)
+
+.neu-raised-sm
+  box-shadow: var(--neu-raised-sm)
+
+.neu-recessed
+  box-shadow: var(--neu-recessed)
+
+.neu-recessed-sm
+  box-shadow: var(--neu-recessed-sm)
+
+.neu-surface
+  background-color: var(--background)
+  border: none

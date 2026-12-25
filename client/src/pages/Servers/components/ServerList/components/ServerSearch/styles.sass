@@ -48,10 +48,12 @@
 
   p
     margin: 0
-    padding: 0.175rem 0.425rem
-    border-radius: 0.5rem
+    padding: 0.175rem 0.5rem
+    border-radius: var(--radius-pill)
     font-size: 9pt
-    border: 1px solid colors.$gray
+    border: none
+    background-color: var(--background)
+    box-shadow: var(--neu-raised-xs)
 
     @media (max-width: breakpoints.$mobile)
       font-size: 8pt
@@ -60,16 +62,17 @@
 .search-input
   user-select: none
   padding: 0.68rem 5.1rem 0.68rem 2.975rem
-  border: 1px solid colors.$gray
-  background-color: colors.$lighter-background
+  border: none
+  background-color: var(--background)
   color: colors.$white
   box-sizing: border-box
-  border-radius: 0.7rem
+  border-radius: var(--radius-control)
   font-size: 12pt
   height: var(--search-control-size)
   width: 100%
   outline: none
-  transition: border-color 0.2s ease
+  box-shadow: var(--neu-recessed-sm)
+  transition: box-shadow 0.2s ease-out
 
   @media (max-width: breakpoints.$mobile)
     padding: 0.6rem 4.25rem 0.6rem 2.35rem
@@ -82,5 +85,4 @@
     padding-left: 1rem
 
   &:focus
-    border: 1px solid colors.$primary
-    background-color: colors.$dark-gray
+    box-shadow: var(--neu-recessed-sm), 0 0 0 3px var(--primary-opacity)

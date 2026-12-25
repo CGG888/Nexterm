@@ -68,26 +68,25 @@
   input
     width: 80px
     padding: 0.625rem 0.75rem
-    background: colors.$dark-gray
-    border: 1px solid colors.$gray
-    border-radius: 0.625rem
+    background: colors.$lighter-background
+    box-shadow: var(--neu-recessed-sm)
+    border-radius: var(--radius-sm)
     color: colors.$white
     font-size: 0.95rem
     font-weight: 500
     font-family: inherit
     outline: none
     text-align: center
-    transition: border-color 0.15s ease, box-shadow 0.15s ease
+    transition: box-shadow 0.15s ease
 
     @media (max-width: breakpoints.$mobile)
       flex: 1
 
     &:hover
-      border-color: colors.$subtext
+      box-shadow: var(--neu-raised-sm)
 
     &:focus
-      border-color: colors.$primary
-      box-shadow: colors.$focus-ring
+      box-shadow: var(--neu-recessed-sm), colors.$focus-ring
     &::-webkit-inner-spin-button, &::-webkit-outer-spin-button
       -webkit-appearance: none
   .unit

@@ -9,8 +9,8 @@
 
   .token-banner
     background-color: colors.$lighter-background
-    border: 1px solid colors.$dark-gray
-    border-radius: 0.75rem
+    box-shadow: var(--neu-raised-sm)
+    border-radius: var(--radius-control)
     padding: 1rem 1.25rem
     position: relative
 
@@ -92,8 +92,8 @@
 
       .engine-card
         background-color: colors.$lighter-background
-        border: 1px solid colors.$dark-gray
-        border-radius: 0.75rem
+        box-shadow: var(--neu-raised-sm)
+        border-radius: var(--radius-control)
         padding: 1.25rem
         transition: border-color 0.1s ease
         display: flex
@@ -104,7 +104,7 @@
           padding: 1rem
 
         &:hover
-          border-color: colors.$gray
+          box-shadow: var(--neu-raised)
 
         .engine-info
           display: flex

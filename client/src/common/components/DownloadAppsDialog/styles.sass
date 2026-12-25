@@ -17,7 +17,7 @@
   align-items: center
   gap: 0.75rem
   padding: 0.875rem 3.25rem 0.875rem 1.25rem
-  border-bottom: 1px solid colors.$border
+  box-shadow: inset 0 -1px 0 var(--border)
   flex-shrink: 0
 
   @media (max-width: breakpoints.$mobile)
@@ -27,11 +27,11 @@
     display: flex
     align-items: center
     justify-content: center
-    width: 2.25rem
-    height: 2.25rem
-    border-radius: 0.625rem
-    background-color: colors.$gray
-    box-shadow: inset 0 0 0 1px colors.$border
+    width: 2.5rem
+    height: 2.5rem
+    border-radius: 50%
+    background-color: colors.$lighter-background
+    box-shadow: var(--neu-raised-sm)
     color: colors.$white
     flex-shrink: 0
 
@@ -46,7 +46,7 @@
     h2
       margin: 0
       font-size: 1rem
-      font-weight: 700
+      font-weight: 600
       color: colors.$white
       letter-spacing: -0.01em
       line-height: 1.25
@@ -95,14 +95,15 @@
   align-items: center
   gap: 0.375rem
   padding: 0.75rem 0.25rem 0.625rem
-  border: 1px solid colors.$border
-  border-radius: 0.75rem
-  background-color: colors.$dark-gray
+  border: none
+  border-radius: var(--radius-control)
+  background-color: colors.$lighter-background
+  box-shadow: var(--neu-raised-sm)
   color: colors.$white
   font-family: inherit
   cursor: pointer
   outline: none
-  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease
+  transition: box-shadow 0.15s ease, color 0.15s ease
 
   &__icon
     display: flex
@@ -127,24 +128,29 @@
     max-width: 100%
 
   &:hover
-    border-color: colors.$subtext
+    box-shadow: var(--neu-hover)
+
+    .da-platform__icon
+      color: colors.$white
+
+  &:active
+    box-shadow: var(--neu-pressed)
 
   &:focus-visible
     box-shadow: colors.$focus-ring
 
   &.selected
-    background-color: colors.$gray
-    border-color: colors.$border
-    box-shadow: inset 0 0 0 1px colors.$border
+    box-shadow: var(--neu-recessed-sm)
 
     .da-platform__icon
-      color: colors.$white
+      color: colors.$primary
 
 .da-downloads
   display: flex
   flex-direction: column
-  border: 1px solid colors.$border
-  border-radius: 0.75rem
+  border-radius: var(--radius-card)
+  box-shadow: var(--neu-recessed-sm)
+  padding: 0.25rem
   overflow: hidden
 
 .da-download
@@ -153,16 +159,17 @@
   gap: 0.75rem
   padding: 0.625rem 0.875rem
   border: none
+  border-radius: var(--radius-sm)
   background: transparent
   color: colors.$white
   font-family: inherit
   text-align: left
   cursor: pointer
   outline: none
-  transition: background-color 0.1s ease
+  transition: box-shadow 0.12s ease
 
   & + &
-    border-top: 1px solid colors.$border
+    box-shadow: inset 0 1px 0 var(--border)
 
   &__icon
     display: flex
@@ -170,11 +177,12 @@
     justify-content: center
     width: 2.125rem
     height: 2.125rem
-    border-radius: 0.5625rem
-    background-color: colors.$dark-gray
+    border-radius: 50%
+    background-color: colors.$lighter-background
+    box-shadow: var(--neu-raised-xs)
     color: colors.$subtext
     flex-shrink: 0
-    transition: background-color 0.1s ease, color 0.1s ease
+    transition: box-shadow 0.12s ease, color 0.12s ease
 
     svg
       width: 1.125rem
@@ -196,9 +204,10 @@
     line-height: 1.25
 
   &__badge
-    padding: 0.1rem 0.4rem
-    border-radius: 0.3rem
-    background-color: colors.$gray
+    padding: 0.1rem 0.5rem
+    border-radius: var(--radius-pill)
+    background-color: colors.$lighter-background
+    box-shadow: var(--neu-recessed-xs)
     font-style: normal
     font-size: 0.65rem
     font-weight: 600
@@ -220,10 +229,9 @@
     transition: opacity 0.1s ease, color 0.1s ease
 
   &:hover:not(:disabled)
-    background-color: colors.$dark-gray
+    box-shadow: var(--neu-raised-sm)
 
     .da-download__icon
-      background-color: colors.$gray
       color: colors.$white
 
     .da-download__action
@@ -242,9 +250,10 @@
   align-items: flex-start
   gap: 0.5rem
   margin: 0
-  padding: 0.625rem 0.75rem
-  border-radius: 0.625rem
-  background-color: colors.$dark-gray
+  padding: 0.75rem 0.875rem
+  border-radius: var(--radius-control)
+  background-color: colors.$lighter-background
+  box-shadow: var(--neu-recessed-sm)
   font-size: 0.78rem
   font-weight: 500
   line-height: 1.45
@@ -263,7 +272,7 @@
   justify-content: space-between
   gap: 0.75rem
   padding: 0.75rem 1.25rem
-  border-top: 1px solid colors.$border
+  box-shadow: inset 0 1px 0 var(--border)
   flex-shrink: 0
 
   @media (max-width: breakpoints.$mobile)

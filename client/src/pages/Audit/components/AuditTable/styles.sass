@@ -165,11 +165,11 @@
   .resource-badge,
   .personal-badge
     padding: 0.25rem 0.625rem
-    background-color: colors.$dark-gray
+    background-color: colors.$lighter-background
     color: colors.$white
-    border-radius: 0.5rem
+    border-radius: var(--radius-sm)
     font-size: 0.75rem
-    border: 1px solid colors.$gray
+    box-shadow: var(--neu-recessed-sm)
     white-space: nowrap
     overflow: hidden
     text-overflow: ellipsis
@@ -183,9 +183,10 @@
 
   .org-badge
     padding: 0.25rem 0.625rem
-    background-color: rgba(59, 130, 246, 0.2)
-    color: #3b82f6
-    border-radius: 0.5rem
+    background-color: colors.$lighter-background
+    box-shadow: var(--neu-recessed-xs)
+    color: colors.$primary
+    border-radius: var(--radius-pill)
     font-size: 0.75rem
     white-space: nowrap
 
@@ -291,8 +292,8 @@
     gap: 0.25rem
     padding: 0.5rem
     background-color: colors.$darker-gray
-    border-radius: 0.4rem
-    border: 1px solid colors.$gray
+    border-radius: var(--radius-xs)
+    box-shadow: var(--neu-raised-sm)
 
     .detail-key
       font-size: 0.75rem

@@ -32,8 +32,8 @@
     align-items: center
     justify-content: space-between
     background-color: colors.$lighter-background
-    border: 1px solid colors.$dark-gray
-    border-radius: 0.5rem
+    box-shadow: var(--neu-raised-sm)
+    border-radius: var(--radius-sm)
     padding: 0.875rem 1rem
     transition: border-color 0.1s ease
 
@@ -43,7 +43,7 @@
       gap: 0.75rem
 
     &:hover
-      border-color: colors.$gray
+      box-shadow: var(--neu-raised)
 
     .left-section
       display: flex

@@ -35,9 +35,8 @@
   min-width: 0
   min-height: 0
   background: colors.$background
-  border: 1px solid colors.$border
-  border-radius: 1rem
-  box-shadow: colors.$shadow-xl
+  border-radius: var(--radius-card)
+  box-shadow: var(--neu-raised-xl)
   overflow: hidden
   animation: settingsRise 0.22s cubic-bezier(0.2, 0.8, 0.2, 1)
 
@@ -48,7 +47,7 @@
     max-width: 100%
     max-height: 100%
     border-radius: 0
-    border: none
+    box-shadow: none
     flex-direction: column
 
 .settings-dialog-sidebar
@@ -57,7 +56,7 @@
   display: flex
   flex-direction: column
   background: colors.$lighter-background
-  border-right: 1px solid colors.$border
+  box-shadow: inset -1px 0 0 var(--border)
   user-select: none
   min-height: 0
 
@@ -66,8 +65,7 @@
 
   @media (max-width: breakpoints.$mobile)
     width: 100%
-    border-right: none
-    border-bottom: 1px solid colors.$border
+    box-shadow: inset 0 -1px 0 var(--border)
 
 .settings-search
   position: relative
@@ -86,29 +84,29 @@
 
   input
     width: 100%
-    height: 2.25rem
+    height: 2.5rem
     padding: 0 0.75rem 0 2.1rem
-    border: 1px solid colors.$border
-    border-radius: 0.5rem
-    background: colors.$dark-gray
+    border: none
+    border-radius: var(--radius-control)
+    background: colors.$lighter-background
+    box-shadow: var(--neu-recessed-sm)
     color: colors.$white
     font-family: inherit
     font-size: 0.85rem
     font-weight: 500
     box-sizing: border-box
     outline: none
-    transition: border-color 0.15s ease, box-shadow 0.15s ease
+    transition: box-shadow 0.15s ease
 
     &::placeholder
       color: colors.$subtext
       opacity: 0.8
 
     &:hover
-      border-color: colors.$subtext
+      box-shadow: var(--neu-recessed)
 
     &:focus
-      border-color: colors.$primary
-      box-shadow: colors.$focus-ring
+      box-shadow: var(--neu-recessed), colors.$focus-ring
 
   @media (max-width: breakpoints.$mobile)
     display: none
@@ -142,7 +140,7 @@
     padding: 0.5rem 0
 
     & + .nav-group
-      border-top: 1px solid colors.$border
+      box-shadow: inset 0 1px 0 var(--border)
 
     &--footer
       margin-top: auto
@@ -174,8 +172,7 @@
       gap: 0.25rem
 
       & + .nav-group
-        border-top: none
-        border-left: 1px solid colors.$border
+        box-shadow: inset 1px 0 0 var(--border)
         padding-left: 0.5rem
         margin-left: 0.25rem
 
@@ -205,7 +202,7 @@
     width: 100%
     padding: 0.5rem 0.625rem
     border: none
-    border-radius: 0.5rem
+    border-radius: var(--radius-sm)
     background: transparent
     color: colors.$subtext
     font-family: inherit
@@ -214,7 +211,7 @@
     text-align: left
     cursor: pointer
     outline: none
-    transition: background-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease
+    transition: box-shadow 0.12s ease, color 0.12s ease
 
     .nav-icon
       width: 1.1rem
@@ -227,22 +224,24 @@
       text-overflow: ellipsis
 
     &:hover
-      background: colors.$dark-gray
       color: colors.$white
+      box-shadow: var(--neu-raised-sm)
+
+    &:active
+      box-shadow: var(--neu-pressed)
 
     &:focus-visible
       box-shadow: colors.$focus-ring
 
     &.active
-      background: colors.$gray
-      color: colors.$white
-      box-shadow: inset 0 0 0 1px colors.$border
+      color: colors.$primary
+      box-shadow: var(--neu-recessed-sm)
 
     &.danger
       color: colors.$error
 
       &:hover
-        background: colors.$error-opacity
+        box-shadow: var(--neu-raised-sm)
 
     @media (max-width: breakpoints.$mobile)
       width: auto
@@ -257,7 +256,7 @@
     grid-template-rows: 1fr
     margin: 0.125rem 0 0.375rem 1.25rem
     padding-left: 0.125rem
-    border-left: 1px solid colors.$border
+    box-shadow: inset 1px 0 0 var(--border)
     animation: settingsSectionsOpen 0.18s cubic-bezier(0.4, 0, 0.2, 1)
 
     @media (prefers-reduced-motion: reduce)
@@ -306,7 +305,7 @@
 
     &:focus-visible
       box-shadow: colors.$focus-ring
-      border-radius: 0.375rem
+      border-radius: var(--radius-xs)
 
     &.active
       color: colors.$white
@@ -334,7 +333,7 @@
   gap: 0.625rem
   height: 3.25rem
   padding: 0 0.875rem 0 1.75rem
-  border-bottom: 1px solid colors.$border
+  box-shadow: inset 0 -1px 0 var(--border)
   flex-shrink: 0
   box-sizing: border-box
 
@@ -364,20 +363,23 @@
   height: 2rem
   padding: 0
   border: none
-  border-radius: 0.5rem
+  border-radius: 50%
   background: transparent
   color: colors.$subtext
   cursor: pointer
   outline: none
-  transition: background-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease
+  transition: box-shadow 0.12s ease, color 0.12s ease
 
   svg
     width: 1.1rem
     height: 1.1rem
 
   &:hover
-    background: colors.$dark-gray
     color: colors.$white
+    box-shadow: var(--neu-raised-sm)
+
+  &:active
+    box-shadow: var(--neu-pressed)
 
   &:focus-visible
     box-shadow: colors.$focus-ring
@@ -448,7 +450,7 @@
   h2
     margin: 0 0 0.25rem
     font-size: 1.05rem
-    font-weight: 700
+    font-weight: 600
     letter-spacing: -0.01em
     line-height: 1.3
     color: colors.$white
@@ -494,22 +496,25 @@
   > * > .settings-page-section + .settings-page-section
     margin-top: 0
     padding-top: 1.25rem
-    border-top: 1px solid colors.$border
+    box-shadow: inset 0 1px 0 var(--border)
 
   .section-inner
     margin-top: 0.75rem
 
   .setting-item
     padding: 0.875rem 0
-    border-bottom: 1px solid colors.$border
+    box-shadow: inset 0 -1px 0 var(--border)
 
     &:last-child
-      border-bottom: none
+      box-shadow: none
 
   .settings-list > .setting-item
-    padding: 0.625rem 0.75rem
-    border-bottom: none
-    border: 1px solid colors.$border
+    padding: 0.625rem 0.875rem
+    box-shadow: var(--neu-raised-sm)
+    border-radius: var(--radius-control)
+
+    &:last-child
+      box-shadow: var(--neu-raised-sm)
 
   .setting-item .setting-info
     display: flex

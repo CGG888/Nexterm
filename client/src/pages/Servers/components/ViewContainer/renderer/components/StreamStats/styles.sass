@@ -25,11 +25,10 @@
   gap: 0.7rem
   width: 20rem
   max-width: calc(100% - 1.5rem)
-  padding: 0.75rem 0.85rem 0.7rem
-  border: 1px solid colors.$border
-  border-radius: 0.75rem
+  padding: 0.85rem 0.95rem 0.8rem
+  border-radius: var(--radius-card)
   background: colors.$lighter-background
-  box-shadow: colors.$shadow-lg
+  box-shadow: var(--neu-raised-lg)
   color: colors.$white
   font-size: 0.75rem
   font-variant-numeric: tabular-nums
@@ -49,17 +48,17 @@
   display: flex
   align-items: center
   justify-content: center
-  width: 1.35rem
-  height: 1.35rem
+  width: 1.5rem
+  height: 1.5rem
   padding: 0
-  border: 1px solid colors.$gray
   border-radius: 50%
-  background: colors.$gray-full
+  background: colors.$lighter-background
+  box-shadow: var(--neu-raised-sm)
   color: colors.$subtext
   cursor: pointer
   opacity: 0
   transform: scale(0.85)
-  transition: opacity 0.12s ease-out, transform 0.12s ease-out, background-color 0.1s ease-out
+  transition: opacity 0.12s ease-out, transform 0.12s ease-out, box-shadow 0.12s ease-out, color 0.1s ease-out
 
   svg
     width: 0.8rem
@@ -71,6 +70,10 @@
 
   &:hover
     color: colors.$white
+    box-shadow: var(--neu-hover)
+
+  &:active
+    box-shadow: var(--neu-pressed)
 
 .stream-stats__mode
   font-weight: 600
@@ -91,9 +94,10 @@
   flex-direction: column
   gap: 0.15rem
   min-width: 0
-  padding: 0.4rem 0.45rem
-  border-radius: 0.5rem
-  background: colors.$dark-gray
+  padding: 0.45rem 0.5rem
+  border-radius: var(--radius-sm)
+  background: colors.$lighter-background
+  box-shadow: var(--neu-recessed-xs)
 
 .stream-stats__metric-label
   overflow: hidden
@@ -157,6 +161,6 @@
   flex-wrap: wrap
   gap: 0.25rem 0.75rem
   padding-top: 0.55rem
-  border-top: 1px solid colors.$border
+  box-shadow: inset 0 1px 0 var(--border)
   color: var(--stats-label)
   font-size: 0.66rem

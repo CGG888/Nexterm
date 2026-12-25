@@ -1,9 +1,10 @@
 @use "@/common/styles/colors"
 
+// Recessed track + raised knob. Only shadow and position animate, never scale.
 .toggle-switch
   position: relative
-  width: 44px
-  height: 24px
+  width: 48px
+  height: 26px
   flex-shrink: 0
 
   input
@@ -19,10 +20,11 @@
     left: 0
     right: 0
     bottom: 0
-    background-color: colors.$gray
-    border: 1px solid colors.$dark-gray
-    border-radius: 12px
-    transition: all 0.15s ease
+    background-color: var(--background)
+    border: none
+    border-radius: var(--radius-pill)
+    box-shadow: var(--neu-recessed-xs)
+    transition: box-shadow 0.2s ease-out, background-color 0.2s ease-out
     display: block
 
     &:before
@@ -30,33 +32,33 @@
       content: ""
       height: 18px
       width: 18px
-      left: 2px
+      left: 4px
       top: 50%
       transform: translateY(-50%)
-      background-color: colors.$subtext
+      background-color: var(--background)
       border-radius: 50%
-      transition: all 0.15s ease
-      box-shadow: colors.$shadow-sm
+      transition: transform 0.2s ease-out, background-color 0.2s ease-out, box-shadow 0.2s ease-out
+      box-shadow: var(--neu-raised-xs)
 
-    &:hover
-      border-color: colors.$gray
+    &:hover:before
+      box-shadow: var(--neu-raised-sm)
 
   input:checked + .toggle-slider,
   &.enabled .toggle-slider
-    background-color: colors.$primary
-    border-color: colors.$primary
+    background-color: colors.$primary-opacity
 
     &:before
-      transform: translateY(-50%) translateX(20px)
-      background-color: #FFFFFF
+      transform: translateY(-50%) translateX(22px)
+      background-color: colors.$primary
+      box-shadow: var(--neu-accent-shadow-sm)
 
   input:focus-visible + .toggle-slider
-    box-shadow: colors.$focus-ring
+    box-shadow: var(--neu-recessed-xs), var(--focus-ring)
 
   input:disabled + .toggle-slider,
   &.disabled .toggle-slider
     opacity: 0.4
     cursor: not-allowed
 
-    &:hover
-      border-color: colors.$dark-gray
+    &:hover:before
+      box-shadow: var(--neu-raised-xs)

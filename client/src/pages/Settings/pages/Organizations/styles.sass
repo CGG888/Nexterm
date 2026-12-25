@@ -32,8 +32,8 @@
     align-items: center
     justify-content: space-between
     background-color: colors.$lighter-background
-    border: 1px solid colors.$dark-gray
-    border-radius: 0.75rem
+    box-shadow: var(--neu-raised-sm)
+    border-radius: var(--radius-control)
     padding: 1.25rem
     transition: border-color 0.1s ease
 
@@ -44,7 +44,7 @@
       padding: 1rem
 
     &:hover
-      border-color: colors.$gray
+      box-shadow: var(--neu-raised)
 
     &.clickable
       cursor: pointer
@@ -127,10 +127,9 @@
 
   .organization-members
     background-color: colors.$lighter-background
-    border: 1px solid colors.$dark-gray
-    border-top: none
-    border-bottom-left-radius: 0.75rem
-    border-bottom-right-radius: 0.75rem
+    box-shadow: var(--neu-recessed-sm)
+    border-bottom-left-radius: var(--radius-control)
+    border-bottom-right-radius: var(--radius-control)
     padding: 1.25rem
     animation: slideDown 0.15s ease-out
 

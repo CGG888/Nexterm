@@ -26,12 +26,11 @@
   gap: 1.25rem
   width: 100%
   max-width: 26rem
-  padding: 1.25rem
+  padding: 1.5rem
   box-sizing: border-box
   background: colors.$lighter-background
-  border: 1px solid colors.$border
-  border-radius: 1rem
-  box-shadow: colors.$shadow-xl
+  border-radius: var(--radius-card)
+  box-shadow: var(--neu-raised-xl)
   animation: connectionErrorRise 0.2s cubic-bezier(0.2, 0.8, 0.2, 1)
 
 .connection-error__summary
@@ -45,10 +44,11 @@
   align-items: center
   justify-content: center
   flex-shrink: 0
-  width: 2.5rem
-  height: 2.5rem
-  border-radius: 0.75rem
-  background: colors.$error-opacity
+  width: 2.75rem
+  height: 2.75rem
+  border-radius: 50%
+  background: colors.$lighter-background
+  box-shadow: var(--neu-raised)
   color: colors.$error
 
   svg
@@ -56,7 +56,6 @@
     height: 1.35rem
 
   .connection-error--ended &
-    background: colors.$primary-opacity
     color: colors.$primary
 
 .connection-error__text

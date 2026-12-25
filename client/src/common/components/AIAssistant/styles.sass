@@ -7,9 +7,10 @@
     font-size: 0.72rem
     font-weight: 600
     color: colors.$subtext
-    background: colors.$gray
-    padding: 0.15rem 0.5rem
-    border-radius: 0.375rem
+    background: colors.$lighter-background
+    box-shadow: var(--neu-recessed-xs)
+    padding: 0.15rem 0.625rem
+    border-radius: var(--radius-pill)
     overflow: hidden
     text-overflow: ellipsis
     white-space: nowrap
@@ -38,11 +39,12 @@
   svg
     width: 1.5rem
     height: 1.5rem
-    padding: 0.75rem
+    padding: 0.875rem
     box-sizing: content-box
-    border-radius: 0.875rem
-    background: colors.$dark-gray
-    color: colors.$subtext
+    border-radius: 50%
+    background: colors.$lighter-background
+    box-shadow: var(--neu-raised)
+    color: colors.$primary
     margin-bottom: 0.25rem
 
   p
@@ -60,11 +62,11 @@
   &.user
     align-self: flex-end
     max-width: 85%
-    background: colors.$gray
-    border: 1px solid colors.$border
+    background: colors.$lighter-background
+    box-shadow: var(--neu-raised-sm)
     color: colors.$white
-    padding: 0.55rem 0.8rem
-    border-radius: 0.75rem 0.75rem 0.25rem 0.75rem
+    padding: 0.6rem 0.9rem
+    border-radius: var(--radius-control) var(--radius-control) 0.35rem var(--radius-control)
 
   &.assistant
     align-self: stretch
@@ -84,10 +86,10 @@
   align-items: center
   justify-content: space-between
   gap: 0.5rem
-  padding: 0.625rem 0.75rem
-  border: 1px solid colors.$border
-  border-radius: 0.625rem
-  background: colors.$dark-gray
+  padding: 0.75rem 0.875rem
+  border-radius: var(--radius-control)
+  background: colors.$lighter-background
+  box-shadow: var(--neu-recessed-sm)
   font-size: 0.8rem
   font-weight: 500
   color: colors.$white
@@ -114,7 +116,7 @@
 .ai-assistant-input
   position: relative
   padding: 0.75rem
-  border-top: 1px solid colors.$border
+  box-shadow: inset 0 1px 0 var(--border)
   background: colors.$lighter-background
   flex-shrink: 0
 
@@ -122,15 +124,15 @@
   display: flex
   flex-direction: column
   gap: 0.35rem
-  padding: 0.55rem 0.6rem 0.45rem
-  background: colors.$darker-gray
-  border: 1px solid colors.$border
-  border-radius: 0.75rem
+  padding: 0.65rem 0.7rem 0.55rem
+  background: colors.$lighter-background
+  border-radius: var(--radius-control)
+  box-shadow: var(--neu-recessed-sm)
   cursor: text
-  transition: border-color 0.15s
+  transition: box-shadow 0.15s ease
 
   &:focus-within
-    border-color: colors.$primary
+    box-shadow: var(--neu-recessed-sm), colors.$focus-ring
 
   &.disabled
     opacity: 0.6
@@ -163,12 +165,13 @@
     align-items: center
     justify-content: center
     gap: 0.3rem
-    width: 1.625rem
-    height: 1.625rem
+    width: 1.75rem
+    height: 1.75rem
     box-sizing: border-box
-    border: 1px dashed colors.$gray
-    border-radius: 0.375rem
-    background: transparent
+    border: none
+    border-radius: var(--radius-pill)
+    background: colors.$lighter-background
+    box-shadow: var(--neu-raised-xs)
     color: colors.$subtext
     font-family: inherit
     font-size: 0.78rem
@@ -176,7 +179,7 @@
     cursor: pointer
     padding: 0
     flex-shrink: 0
-    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease
+    transition: color 0.15s ease, box-shadow 0.15s ease
 
     svg
       width: 0.95rem
@@ -185,29 +188,31 @@
 
     &.labeled
       width: auto
-      padding: 0 0.55rem 0 0.4rem
+      padding: 0 0.65rem 0 0.5rem
 
-    &:hover, &.active
+    &:hover
       color: colors.$white
-      border-color: colors.$subtext
-      background: colors.$dark-gray
+      box-shadow: var(--neu-raised-sm)
+
+    &.active
+      color: colors.$primary
+      box-shadow: var(--neu-recessed-xs)
 
     &:focus-visible
       outline: none
       box-shadow: colors.$focus-ring
-      border-color: colors.$primary
 
   .ai-context-chip
     display: inline-flex
     align-items: center
     gap: 0.35rem
     max-width: 14rem
-    height: 1.625rem
+    height: 1.75rem
     box-sizing: border-box
-    padding: 0 0.25rem 0 0.45rem
-    border-radius: 0.375rem
-    background: colors.$dark-gray
-    border: 1px solid colors.$border
+    padding: 0 0.25rem 0 0.6rem
+    border-radius: var(--radius-pill)
+    background: colors.$lighter-background
+    box-shadow: var(--neu-raised-xs)
     font-size: 0.78rem
     font-weight: 600
     color: colors.$white
@@ -219,8 +224,7 @@
       flex-shrink: 0
 
     &.current
-      border-color: colors.$primary
-      background: colors.$primary-opacity
+      box-shadow: var(--neu-recessed-xs)
 
       > svg
         color: colors.$primary
@@ -234,16 +238,16 @@
       display: inline-flex
       align-items: center
       justify-content: center
-      width: 1.125rem
-      height: 1.125rem
+      width: 1.25rem
+      height: 1.25rem
       border: none
-      border-radius: 0.25rem
+      border-radius: 50%
       background: transparent
       color: colors.$subtext
       cursor: pointer
       padding: 0
       flex-shrink: 0
-      transition: color 0.15s ease
+      transition: color 0.15s ease, box-shadow 0.15s ease
 
       svg
         width: 0.8rem
@@ -251,6 +255,7 @@
 
       &:hover
         color: colors.$white
+        box-shadow: var(--neu-raised-xs)
 
 .ai-composer-footer
   display: flex
@@ -271,16 +276,16 @@
     gap: 0.3rem
     height: 1.75rem
     margin-left: -0.2rem
-    padding: 0 0.45rem 0 0.4rem
-    border: 1px solid transparent
-    border-radius: 0.375rem
+    padding: 0 0.55rem 0 0.5rem
+    border: none
+    border-radius: var(--radius-pill)
     background: transparent
     color: colors.$subtext
     font-size: 0.75rem
     font-weight: 600
     font-family: inherit
     cursor: pointer
-    transition: color 0.15s ease, background-color 0.15s ease
+    transition: color 0.15s ease, box-shadow 0.15s ease
 
     svg
       width: 0.95rem
@@ -295,9 +300,13 @@
     &.mode-allow svg:not(.caret)
       color: colors.$warning
 
-    &:hover, &.active
+    &:hover
       color: colors.$white
-      background: colors.$dark-gray
+      box-shadow: var(--neu-raised-xs)
+
+    &.active
+      color: colors.$white
+      box-shadow: var(--neu-recessed-xs)
 
     &.active .caret
       transform: rotate(180deg)
@@ -310,40 +319,41 @@
     display: inline-flex
     align-items: center
     justify-content: center
-    width: 2rem
-    height: 2rem
+    width: 2.25rem
+    height: 2.25rem
     flex-shrink: 0
-    border: 1px solid colors.$primary
-    border-radius: 0.5rem
-    background: colors.$primary-opacity
-    color: colors.$white
+    border: none
+    border-radius: 50%
+    background: colors.$primary
+    box-shadow: var(--neu-accent-shadow-sm)
+    color: #ffffff
     cursor: pointer
     padding: 0
-    transition: filter 0.15s ease, transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease
+    transition: box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease
 
     svg
       width: 1rem
       height: 1rem
 
     &:hover:not(:disabled)
-      filter: brightness(0.85)
+      box-shadow: var(--neu-accent-shadow)
 
     &:active:not(:disabled)
-      transform: scale(0.94)
+      box-shadow: var(--neu-pressed)
 
     &:focus-visible
       outline: none
-      box-shadow: colors.$focus-ring
+      box-shadow: var(--neu-accent-shadow-sm), colors.$focus-ring
 
     &:disabled
-      border-color: colors.$border
-      background: colors.$dark-gray
+      background: colors.$lighter-background
+      box-shadow: none
       color: colors.$subtext
       cursor: default
 
     &.stop
-      border-color: colors.$error
-      background: colors.$error-opacity
+      background: colors.$lighter-background
+      box-shadow: var(--neu-recessed-xs)
       color: colors.$error
 
 @keyframes aiBounce

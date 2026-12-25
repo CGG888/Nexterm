@@ -9,7 +9,7 @@
     height: 20px
 
     .checkbox-box
-      border-radius: 4px
+      border-radius: 7px
 
       svg
         width: 14px
@@ -20,7 +20,7 @@
     height: 24px
 
     .checkbox-box
-      border-radius: 5px
+      border-radius: 8px
 
       svg
         width: 16px
@@ -31,7 +31,7 @@
     height: 32px
 
     .checkbox-box
-      border-radius: 6px
+      border-radius: 10px
 
       svg
         width: 20px
@@ -50,34 +50,34 @@
     left: 0
     right: 0
     bottom: 0
-    background-color: colors.$dark-gray
-    border: 1px solid colors.$gray
+    background-color: var(--background)
+    border: none
+    box-shadow: var(--neu-recessed-xs)
     display: flex
     align-items: center
     justify-content: center
-    transition: all 0.15s ease
+    transition: box-shadow 0.2s ease-out, background-color 0.2s ease-out
 
     svg
       color: transparent
-      transition: all 0.15s ease
+      transition: color 0.15s ease
 
     &:hover
-      border-color: colors.$subtext
-      background-color: colors.$gray
+      box-shadow: var(--neu-recessed-sm)
 
   input:checked + .checkbox-box,
   &.checked .checkbox-box
     background-color: colors.$primary
-    border-color: colors.$primary
+    box-shadow: var(--neu-accent-shadow-sm)
 
     svg
       color: #FFFFFF
 
     &:hover
-      filter: brightness(1.1)
+      filter: brightness(1.08)
 
   input:focus-visible + .checkbox-box
-    box-shadow: colors.$focus-ring
+    box-shadow: var(--neu-recessed-xs), var(--focus-ring)
 
   input:disabled + .checkbox-box,
   &.disabled .checkbox-box
@@ -85,6 +85,5 @@
     cursor: not-allowed
 
     &:hover
-      border-color: colors.$gray
-      background-color: colors.$dark-gray
+      box-shadow: var(--neu-recessed-xs)
       filter: none

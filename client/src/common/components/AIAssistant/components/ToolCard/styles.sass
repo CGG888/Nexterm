@@ -3,27 +3,27 @@
 
 .tool-card
   align-self: stretch
-  background: colors.$dark-gray
-  border: 1px solid colors.$border
-  border-radius: 0.625rem
+  background: colors.$lighter-background
+  border-radius: var(--radius-control)
+  box-shadow: var(--neu-raised-sm)
   overflow: hidden
 
   &.status-error, &.status-denied, &.exit-failed
-    border-color: color-mix(in srgb, var(--error) 35%, transparent)
+    box-shadow: var(--neu-raised-sm), inset 0 0 0 1px color-mix(in srgb, var(--error) 30%, transparent)
 
   &.settled > .tool-head
     cursor: pointer
     outline: none
 
     &:hover, &:focus-visible
-      background: colors.$gray
+      box-shadow: var(--neu-raised-xs)
 
   .tool-head
     display: flex
     align-items: center
     gap: 0.55rem
     padding: 0.6rem 0.75rem
-    transition: background-color 0.12s ease
+    transition: box-shadow 0.12s ease
 
     > svg
       width: 1.05rem
@@ -68,12 +68,12 @@
         font-family: fonts.$mono
         font-size: 0.68rem
         font-weight: 600
-        padding: 0.1rem 0.4rem
-        border-radius: 0.3rem
+        padding: 0.1rem 0.5rem
+        border-radius: var(--radius-pill)
         line-height: 1.5
 
         &.fail
-          background: colors.$error-opacity
+          box-shadow: var(--neu-recessed-xs)
           color: colors.$error
 
   &.status-done .tool-status svg
@@ -87,10 +87,10 @@
 
   .tool-target
     margin: 0 0.75rem 0.75rem
-    padding: 0.5rem 0.65rem
+    padding: 0.55rem 0.7rem
     background: colors.$background
-    border: 1px solid colors.$border
-    border-radius: 0.5rem
+    border-radius: var(--radius-sm)
+    box-shadow: var(--neu-recessed-sm)
     font-family: fonts.$mono
     font-size: 0.76rem
     color: colors.$white
@@ -105,7 +105,7 @@
   justify-content: space-between
   gap: 0.5rem
   padding: 0.625rem 0.75rem
-  border-top: 1px solid colors.$border
+  box-shadow: inset 0 1px 0 var(--border)
   font-size: 0.8rem
   font-weight: 500
   color: colors.$white
@@ -128,7 +128,7 @@
 
 .tool-note
   padding: 0.5rem 0.75rem
-  border-top: 1px solid colors.$border
+  box-shadow: inset 0 1px 0 var(--border)
   font-size: 0.8rem
   font-weight: 500
   color: colors.$subtext
@@ -152,10 +152,10 @@
 
   .output
     margin: 0
-    padding: 0.5rem 0.65rem
+    padding: 0.55rem 0.7rem
     background: colors.$background
-    border: 1px solid colors.$border
-    border-radius: 0.5rem
+    border-radius: var(--radius-sm)
+    box-shadow: var(--neu-recessed-sm)
     font-family: fonts.$mono
     font-size: 0.76rem
     color: colors.$white
@@ -170,9 +170,10 @@
   .dir-entry
     font-family: fonts.$mono
     font-size: 0.74rem
-    padding: 0.1rem 0.4rem
-    border-radius: 0.3rem
-    background: colors.$gray
+    padding: 0.1rem 0.55rem
+    border-radius: var(--radius-pill)
+    background: colors.$lighter-background
+    box-shadow: var(--neu-recessed-xs)
     color: colors.$subtext
 
     &.folder
@@ -194,6 +195,6 @@
 .tool-result .screenshot
   display: block
   max-width: 100%
-  border-radius: 0.4rem
-  border: 1px solid colors.$dark-gray
+  border-radius: var(--radius-sm)
+  box-shadow: var(--neu-raised-sm)
   margin: 0.25rem 0

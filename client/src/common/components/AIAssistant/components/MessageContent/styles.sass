@@ -15,19 +15,19 @@
       display: none
 
   .inline-code
-    background: colors.$gray
-    border: 1px solid colors.$border
-    border-radius: 0.3rem
-    padding: 0.05rem 0.3rem
+    background: colors.$lighter-background
+    box-shadow: var(--neu-recessed-xs)
+    border-radius: var(--radius-xs)
+    padding: 0.05rem 0.4rem
     font-family: fonts.$mono
     font-size: 0.8rem
 
   .code-block
     margin: 0
     background: colors.$background
-    border: 1px solid colors.$border
-    border-radius: 0.5rem
-    padding: 0.65rem 0.75rem
+    border-radius: var(--radius-sm)
+    box-shadow: var(--neu-recessed-sm)
+    padding: 0.7rem 0.85rem
     overflow-x: auto
     font-family: fonts.$mono
     font-size: 0.8rem
@@ -69,17 +69,21 @@
 
   .md-quote
     margin: 0
-    padding: 0.1rem 0.75rem
-    border-left: 2px solid colors.$gray
+    padding: 0.15rem 0.85rem
+    box-shadow: inset 2px 0 0 colors.$primary
     color: colors.$subtext
 
   .md-hr
     margin: 0.2rem 0
     border: none
-    border-top: 1px solid colors.$border
+    height: 1px
+    background: var(--border)
 
   .md-table-wrap
     overflow-x: auto
+    border-radius: var(--radius-sm)
+    box-shadow: var(--neu-recessed-xs)
+    padding: 0.15rem
 
   .md-table
     border-collapse: collapse
@@ -87,13 +91,12 @@
     font-size: 0.8rem
 
     th, td
-      padding: 0.35rem 0.6rem
-      border: 1px solid colors.$border
+      padding: 0.4rem 0.65rem
       text-align: left
       white-space: nowrap
+      box-shadow: inset 0 -1px 0 var(--border)
 
     th
-      background: colors.$dark-gray
       font-weight: 600
       color: colors.$white
 

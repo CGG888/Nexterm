@@ -15,12 +15,12 @@
     content: ""
     position: absolute
     inset: 0.75rem
-    border: 1px solid colors.$primary
-    border-radius: 0.75rem
-    background-color: colors.$primary-opacity
+    border: none
+    border-radius: var(--radius-card)
+    box-shadow: var(--neu-recessed)
     opacity: 0
     pointer-events: none
-    transition: opacity 0.12s ease
+    transition: opacity 0.2s ease
 
   &.drop-target::after
     opacity: 1
@@ -74,17 +74,17 @@
     align-items: center
     width: 100%
     max-width: 480px
-    height: var(--search-control-size, 2.75rem)
+    height: var(--search-control-size, 3rem)
     box-sizing: border-box
-    border: 1px solid colors.$gray
-    border-radius: 0.7rem
-    background-color: color-mix(in srgb, var(--lighter-background) 70%, transparent)
-    backdrop-filter: blur(16px)
+    border: none
+    border-radius: var(--radius-control)
+    background-color: var(--background)
+    box-shadow: var(--neu-recessed-sm)
     color: colors.$subtext
-    transition: border-color 0.2s ease
+    transition: box-shadow 0.2s ease-out
 
     &:has(.welcome-search-trigger:hover), &:has(.welcome-search-trigger:focus-visible)
-      border-color: colors.$primary
+      box-shadow: var(--neu-recessed-sm), 0 0 0 3px var(--primary-opacity)
 
     button
       border: none
@@ -104,8 +104,8 @@
       display: flex
       align-items: center
       gap: 0.75rem
-      padding: 0 0.65rem 0 0.75rem
-      border-radius: 0.7rem
+      padding: 0 0.65rem 0 0.9rem
+      border-radius: var(--radius-control)
       text-align: left
       cursor: text
 
@@ -125,9 +125,11 @@
 
     kbd
       flex-shrink: 0
-      padding: 0.175rem 0.425rem
-      border: 1px solid colors.$gray
-      border-radius: 0.5rem
+      padding: 0.175rem 0.5rem
+      border: none
+      border-radius: var(--radius-xs)
+      background-color: var(--background)
+      box-shadow: var(--neu-raised-xs)
       font-family: inherit
       font-size: 9pt
       color: colors.$subtext
@@ -137,22 +139,23 @@
       align-items: center
       height: 100%
       padding: 0 0.3rem 0 0.35rem
-      border-left: 1px solid colors.$gray
+      border-left: none
+      box-shadow: -1px 0 0 0 var(--border)
 
     .welcome-search-ai
       display: grid
       place-items: center
       width: 2.1rem
       height: 2.1rem
-      border-radius: 0.5rem
-      transition: background-color 0.15s ease, color 0.15s ease
+      border-radius: var(--radius-sm)
+      transition: box-shadow 0.2s ease-out, color 0.2s ease-out
 
       svg
         width: 1.25rem
         height: 1.25rem
 
       &:hover, &:focus-visible
-        background-color: colors.$dark-gray
+        box-shadow: var(--neu-raised-xs)
         color: colors.$primary
 
   .loading-state
@@ -194,10 +197,12 @@
     .recent-list
       display: flex
       flex-direction: column
-      border: 1px solid colors.$border
-      border-radius: 0.75rem
-      background-color: color-mix(in srgb, var(--lighter-background) 70%, transparent)
-      backdrop-filter: blur(16px)
+      gap: 0.25rem
+      border: none
+      border-radius: var(--radius-card)
+      background-color: var(--background)
+      box-shadow: var(--neu-raised)
+      padding: 0.5rem
       overflow: hidden
 
     .empty-hint
@@ -211,17 +216,15 @@
     align-items: center
     gap: 0.75rem
     padding: 0.625rem 0.75rem
+    border-radius: var(--radius-sm)
     cursor: pointer
-    transition: background-color 0.12s ease
-
-    & + .recent-item
-      border-top: 1px solid colors.$border
+    transition: box-shadow 0.2s ease-out
 
     &:hover
-      background-color: colors.$dark-gray
+      box-shadow: var(--neu-raised-xs)
 
       .item-icon
-        background-color: colors.$gray
+        box-shadow: var(--neu-raised-xs)
 
       .play-icon
         opacity: 1
@@ -233,10 +236,11 @@
       display: flex
       align-items: center
       justify-content: center
-      background-color: colors.$dark-gray
-      border-radius: 0.625rem
+      background-color: var(--background)
+      border-radius: var(--radius-sm)
+      box-shadow: var(--neu-recessed-xs)
       flex-shrink: 0
-      transition: background-color 0.12s ease
+      transition: box-shadow 0.2s ease-out
 
       svg
         width: 1.2rem

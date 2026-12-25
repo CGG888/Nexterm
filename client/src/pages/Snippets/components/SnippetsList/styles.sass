@@ -22,11 +22,11 @@
     
 .snippet-item
   background-color: colors.$lighter-background
-  border-radius: 0.75rem
+  border-radius: var(--radius-control)
   padding: 1.25rem
   position: relative
-  border: 1px solid colors.$dark-gray
-  transition: border-color 0.15s ease, opacity 0.15s ease, transform 0.15s ease
+  box-shadow: var(--neu-raised-sm)
+  transition: box-shadow 0.15s ease, opacity 0.15s ease, transform 0.15s ease
   display: flex
   flex-direction: column
   height: fit-content
@@ -39,7 +39,7 @@
     padding: 1rem
 
   &:hover
-    border-color: rgba(255, 255, 255, 0.3)
+    box-shadow: var(--neu-raised)
 
   &.read-only
     cursor: default
@@ -48,7 +48,7 @@
     opacity: 0.5
 
   &.drop-target
-    border-color: colors.$primary
+    box-shadow: var(--neu-recessed-sm)
     transform: scale(1.02)
 
   .snippet-info
@@ -119,8 +119,8 @@
       margin: 0.875rem 0 0
       padding: 0.75rem
       background-color: rgba(0, 0, 0, 0.2)
-      border: 1px solid colors.$gray
-      border-radius: 0.5rem
+      box-shadow: var(--neu-recessed-sm)
+      border-radius: var(--radius-sm)
       color: colors.$white
       font-family: 'Consolas', 'Monaco', 'Courier New', monospace
       font-size: 0.8rem
@@ -156,8 +156,7 @@
   padding: 0.875rem 1rem
   margin-top: 1rem
   background-color: colors.$lighter-background
-  border: 1px solid colors.$dark-gray
-  border-radius: 0.75rem
+  border-radius: var(--radius-control)
   box-shadow: colors.$shadow-sm
 
   @media (max-width: 768px)

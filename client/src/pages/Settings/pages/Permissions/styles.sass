@@ -40,15 +40,15 @@
     display: flex
     flex-direction: column
     background-color: colors.$lighter-background
-    border: 1px solid colors.$dark-gray
-    border-radius: 0.75rem
+    box-shadow: var(--neu-raised-sm)
+    border-radius: var(--radius-control)
     overflow: hidden
 
     &.dragging
       opacity: 0.5
 
     &.drop-target
-      border-color: colors.$primary
+      box-shadow: var(--neu-recessed-sm)
 
   .item
     position: relative
@@ -152,8 +152,8 @@
 
   .vertical-list > .item
     background-color: colors.$lighter-background
-    border: 1px solid colors.$dark-gray
-    border-radius: 0.75rem
+    box-shadow: var(--neu-raised-sm)
+    border-radius: var(--radius-control)
 
   .role-expanded
     padding: 1rem
@@ -185,15 +185,15 @@
 
       .text-input
         background-color: colors.$lighter-background
-        border: 1px solid colors.$dark-gray
-        border-radius: 0.5rem
+        box-shadow: var(--neu-recessed-sm)
+        border-radius: var(--radius-sm)
         padding: 0.6rem 0.75rem
         color: colors.$white
         font-size: 0.9rem
         outline: none
 
         &:focus
-          border-color: colors.$primary
+          box-shadow: var(--neu-recessed-sm), var(--focus-ring)
 
       .color-swatches
         display: flex

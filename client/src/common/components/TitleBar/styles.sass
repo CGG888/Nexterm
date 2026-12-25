@@ -35,8 +35,9 @@ body.session-fullscreen
   height: var(--title-bar-height)
   box-sizing: border-box
   padding-left: 0.75rem
-  background-color: colors.$lighter-background
-  border-bottom: 1px solid colors.$dark-gray
+  background-color: var(--background)
+  border-bottom: none
+  box-shadow: 0 1px 0 0 var(--border)
   user-select: none
   -webkit-app-region: drag
   z-index: 9000
@@ -47,7 +48,7 @@ body.session-fullscreen
     gap: 0.5rem
     font-size: 0.75rem
     font-weight: 600
-    color: #d4d4d4
+    color: colors.$white
     transition: color 0.15s
 
   &.inactive .title-bar-left

@@ -66,8 +66,8 @@
       align-items: center
       gap: 0.5rem
       background-color: colors.$lighter-background
-      border: 1px solid colors.$dark-gray
-      border-radius: 0.5rem
+      box-shadow: var(--neu-recessed-sm)
+      border-radius: var(--radius-sm)
       padding: 0.5rem 0.75rem
       transition: border-color 0.15s ease
       flex: 1
@@ -79,7 +79,7 @@
         order: -1
 
       &:focus-within
-        border-color: colors.$primary
+        box-shadow: var(--neu-recessed-sm), var(--focus-ring)
         background-color: colors.$dark-gray
 
       svg

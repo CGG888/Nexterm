@@ -64,8 +64,7 @@
       right: 35px
       bottom: 0
       background: colors.$lighter-background
-      border: 1px solid colors.$dark-gray
-      border-radius: 0.75rem
+      border-radius: var(--radius-control)
       box-shadow: colors.$shadow-lg
       overflow: hidden
       z-index: 10002
@@ -101,7 +100,7 @@
     input
       padding: 0.8rem
       background: colors.$lighter-background
-      border: 1px solid colors.$gray
+      box-shadow: var(--neu-recessed-sm)
       border-radius: 0.7rem
       color: colors.$white
       font-size: 14px
@@ -110,7 +109,7 @@
       font-family: inherit
 
       &:focus
-        border-color: colors.$primary
+        box-shadow: var(--neu-recessed-sm), var(--focus-ring)
         background: colors.$dark-gray
 
       &::placeholder
@@ -161,7 +160,7 @@
       button
         flex: 1
         padding: 0.625rem 0.75rem
-        border: 1px solid colors.$gray
+        box-shadow: var(--neu-raised-sm)
         border-radius: 0.7rem
         cursor: pointer
         font-size: 0.9rem
@@ -172,7 +171,7 @@
         &:first-child
           background: colors.$primary
           color: colors.$white
-          border-color: colors.$primary
+          box-shadow: var(--neu-raised-xs)
 
           &:hover
             filter: brightness(0.8)

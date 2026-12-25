@@ -4,29 +4,36 @@
   display: inline-flex
   align-items: center
   gap: 0.5rem
-  padding: 0.4375rem 0.75rem
-  background-color: colors.$dark-gray
-  border: 1px solid colors.$border
-  border-radius: 0.5rem
+  padding: 0.45rem 0.9rem
+  background-color: var(--background)
+  border: none
+  border-radius: var(--radius-pill)
+  box-shadow: var(--neu-raised-xs)
   color: colors.$white
   font-size: 0.85rem
   font-weight: 500
   cursor: pointer
-  transition: all 0.15s ease
+  transition: box-shadow 0.2s ease-out, color 0.2s ease-out, background-color 0.2s ease-out
   user-select: none
 
-  &:hover
-    border-color: colors.$subtext
-    background-color: colors.$gray
+  &:hover:not(.disabled)
+    box-shadow: var(--neu-raised-sm)
+
+  &:active:not(.disabled)
+    box-shadow: var(--neu-pressed)
+
+  &:focus-visible
+    outline: none
+    box-shadow: var(--neu-raised-xs), var(--focus-ring)
 
   &.selected
-    background-color: colors.$primary-opacity
-    border-color: colors.$primary
-    color: colors.$white
+    box-shadow: var(--neu-recessed-xs)
+    color: colors.$primary
 
   &.disabled
     opacity: 0.5
     cursor: not-allowed
+    box-shadow: none
 
   svg
     width: 1rem

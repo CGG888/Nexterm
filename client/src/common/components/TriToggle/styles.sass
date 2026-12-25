@@ -4,10 +4,10 @@
   display: inline-flex
   align-items: center
   gap: 0.25rem
-  padding: 0.25rem
-  background-color: colors.$dark-gray
-  border: 1px solid colors.$border
-  border-radius: 0.625rem
+  padding: 0.3rem
+  background-color: colors.$lighter-background
+  border-radius: var(--radius-pill)
+  box-shadow: var(--neu-recessed-sm)
   flex-shrink: 0
   box-sizing: border-box
   user-select: none
@@ -21,11 +21,11 @@
     height: 1.6rem
     padding: 0
     border: none
-    border-radius: 0.5rem
+    border-radius: var(--radius-pill)
     background-color: transparent
     color: colors.$subtext
     cursor: pointer
-    transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease
+    transition: box-shadow 0.15s ease, color 0.15s ease
 
     svg
       width: 1.05rem
@@ -33,24 +33,25 @@
 
     &:hover:not(.active):not(.inherited)
       color: colors.$white
-      background-color: colors.$dark-gray
+      box-shadow: var(--neu-raised-sm)
 
     &:focus-visible
-      box-shadow: colors.$focus-ring
+      outline: none
+      box-shadow: var(--focus-ring)
 
     &:active
-      transform: scale(0.94)
+      box-shadow: var(--neu-pressed)
+
+    &.active
+      box-shadow: var(--neu-raised-sm)
 
     &.active.deny
-      background-color: colors.$error-opacity
       color: colors.$error
 
     &.active.neutral
-      background-color: colors.$gray
       color: colors.$white
 
     &.active.allow
-      background-color: colors.$success-opacity
       color: colors.$success
 
     &.inherited
@@ -64,7 +65,7 @@
 
       &:hover
         opacity: 0.8
-        background-color: colors.$dark-gray
+        box-shadow: var(--neu-raised-xs)
 
   &.disabled
     opacity: 0.4

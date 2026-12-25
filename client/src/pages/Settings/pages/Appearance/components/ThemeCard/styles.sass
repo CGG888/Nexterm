@@ -4,8 +4,8 @@
 
 .css-theme-card
   background: colors.$lighter-background
-  border: 1px solid colors.$dark-gray
-  border-radius: 0.75rem
+  box-shadow: var(--neu-raised-sm)
+  border-radius: var(--radius-control)
   padding: 0.875rem
   display: flex
   flex-direction: column
@@ -15,7 +15,7 @@
   user-select: none
 
   &:hover
-    border-color: colors.$primary
+    box-shadow: var(--neu-raised)
     background: colors.$dark-gray
 
     .css-theme-card-actions
@@ -23,7 +23,7 @@
       pointer-events: auto
 
   &.active
-    border-color: colors.$primary
+    box-shadow: var(--neu-recessed-sm)
     background: colors.$primary-opacity
 
   .css-theme-card-top

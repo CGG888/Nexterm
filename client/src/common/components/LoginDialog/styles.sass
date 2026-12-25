@@ -36,7 +36,7 @@
     h1
       margin: 0.875rem 0 0
       font-size: 1.35rem
-      font-weight: 700
+      font-weight: 600
       letter-spacing: -0.015em
       line-height: 1.2
       color: colors.$white
@@ -55,7 +55,7 @@
 
     span
       font-size: 1rem
-      font-weight: 700
+      font-weight: 600
       letter-spacing: -0.01em
       color: colors.$white
 
@@ -93,16 +93,16 @@
     justify-content: center
     gap: 0.375rem
     align-self: center
-    padding: 0.25rem 0.5rem
+    padding: 0.3rem 0.625rem
     border: none
-    border-radius: 0.5rem
+    border-radius: var(--radius-sm)
     background: none
     color: colors.$subtext
     font: inherit
     font-size: 0.85rem
     font-weight: 600
     cursor: pointer
-    transition: color 0.15s ease, background-color 0.15s ease
+    transition: color 0.15s ease, box-shadow 0.15s ease
 
     svg
       width: 1rem
@@ -110,7 +110,7 @@
 
     &:hover
       color: colors.$white
-      background-color: colors.$dark-gray
+      box-shadow: var(--neu-raised-sm)
 
     &:focus-visible
       outline: none
@@ -169,9 +169,10 @@
     align-items: flex-start
     gap: 0.5rem
     margin: 0
-    padding: 0.625rem 0.75rem
-    border-radius: 0.625rem
-    background-color: colors.$dark-gray
+    padding: 0.75rem 0.875rem
+    border-radius: var(--radius-control)
+    background-color: colors.$lighter-background
+    box-shadow: var(--neu-recessed-sm)
     font-size: 0.8rem
     font-weight: 500
     line-height: 1.45
@@ -197,9 +198,9 @@
     min-height: 15rem
     padding: 1.5rem
     box-sizing: border-box
-    border: 1px solid colors.$border
-    border-radius: 1rem
-    background-color: colors.$dark-gray
+    border-radius: var(--radius-card)
+    background-color: colors.$lighter-background
+    box-shadow: var(--neu-recessed)
 
     canvas
       display: block
@@ -210,10 +211,10 @@
     color: colors.$subtext
 
   &__qr-code
-    padding: 0.375rem 0.75rem
-    border: 1px solid colors.$border
-    border-radius: 0.5rem
-    background-color: colors.$dark-gray
+    padding: 0.5rem 1rem
+    border-radius: var(--radius-control)
+    background-color: colors.$lighter-background
+    box-shadow: var(--neu-recessed-sm)
     font-family: fonts.$mono
     font-size: 0.95rem
     font-weight: 500
