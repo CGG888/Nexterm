@@ -6,10 +6,14 @@ on:
     paths:
       - "client/**"
       - "server/**"
+      - "engine/**"
       - "schema/**"
+      - "scripts/**"
       - "package.json"
       - "yarn.lock"
+      - "Dockerfile"
       - "Dockerfile.server"
+      - "Dockerfile.engine"
       - "docker-start.sh"
       - ".github/workflows/build-fork-image.yml"
   workflow_dispatch:
@@ -25,7 +29,7 @@ permissions:
 
 jobs:
   server:
-    name: "Build server image (linux/amd64)"
+    name: "Server image (linux/amd64)"
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -62,6 +66,68 @@ jobs:
           cache-from: type=gha,scope=fork-server
           cache-to: type=gha,mode=max,scope=fork-server
 
+  engine:
+    name: "Engine image (linux/amd64)"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Login to GHCR
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: Dockerfile.engine
+          platforms: linux/amd64
+          push: true
+          tags: ghcr.io/${{ github.repository_owner }}/nexterm-engine:${{ inputs.tag || 'neumorphism' }}
+          build-args: |
+            VERSION=${{ inputs.tag || '1.2.3-BETA' }}
+          cache-from: type=gha,scope=fork-engine
+          cache-to: type=gha,mode=max,scope=fork-engine
+
+  aio:
+    name: "All-in-one image (linux/amd64)"
+    runs-on: ubuntu-latest
+    needs: [server, engine]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Login to GHCR
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: Dockerfile
+          platforms: linux/amd64
+          push: true
+          tags: ghcr.io/${{ github.repository_owner }}/nexterm:neumorphism-aio
+          build-args: |
+            SERVER_IMAGE=ghcr.io/${{ github.repository_owner }}/nexterm:${{ inputs.tag || 'neumorphism' }}
+            ENGINE_IMAGE=ghcr.io/${{ github.repository_owner }}/nexterm-engine:${{ inputs.tag || 'neumorphism' }}
+          cache-from: type=gha,scope=fork-aio
+          cache-to: type=gha,mode=max,scope=fork-aio
+
       - name: Print pull command
         run: |
-          echo "::notice title=Pull::docker pull ghcr.io/${{ github.repository_owner }}/nexterm:neumorphism"
+          echo "::notice title=Pull::docker pull ghcr.io/${{ github.repository_owner }}/nexterm:neumorphism-aio"
